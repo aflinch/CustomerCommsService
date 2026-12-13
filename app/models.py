@@ -103,3 +103,24 @@ class DeliveryLog(Base):
     )
 
     notification: Mapped[Notification | None] = relationship(back_populates="delivery_logs")
+
+class JobStatus(enum.StrEnum):
+    queued = "queued"
+    in_progress = "in_progress"
+    done = "done"
+    dead = "dead"
+
+class SendJob(Base):
+    __tablename__ = "send_jobs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    notification_id: Mapped[int] = mapped_column(
+        ForeignKey("notifications.id"), index=True, nullable=True
+    )
+    status: Mapped[str] = mapped_column(String(16), default=JobStatus.queued.value, index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )

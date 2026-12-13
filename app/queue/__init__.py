@@ -1,0 +1,1 @@
+"""Queue transports for send jobs (DB-backed now, RabbitMQ later)."""
