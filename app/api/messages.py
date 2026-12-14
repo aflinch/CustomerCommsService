@@ -1,3 +1,5 @@
+"""Message send and notification history endpoints."""
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
@@ -29,6 +31,11 @@ def send_message(
     db: DbSession,
     idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
 ) -> Notification:
+    """Validate + render a message, then enqueue it for async delivery.
+
+    Returns the notification in ``queued`` status. Reusing the same
+    ``Idempotency-Key`` returns the original notification (no duplicate send).
+    """
     if idempotency_key:
         existing = db.scalar(
             select(Notification).where(Notification.idempotency_key == idempotency_key)

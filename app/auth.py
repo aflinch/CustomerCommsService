@@ -1,3 +1,5 @@
+"""Optional API-key authentication for protected routes."""
+
 from typing import Annotated
 
 from fastapi import Depends, Header, HTTPException, status

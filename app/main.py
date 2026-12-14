@@ -1,3 +1,5 @@
+"""FastAPI application factory, router wiring, and startup/shutdown."""
+
 from __future__ import annotations
 
 import logging

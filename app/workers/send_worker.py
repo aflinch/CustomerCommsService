@@ -1,3 +1,5 @@
+"""Background worker that drains the send-job queue."""
+
 from __future__ import annotations
 
 import logging
@@ -14,8 +16,12 @@ from app.services.renderer import MissingVariableError, render
 
 logger = logging.getLogger(__name__)
 
-def process_one(db:Session) -> bool:
-    """Process at most one queued send job. Returns True if a job was handled."""
+def process_one(db: Session) -> bool:
+    """Claim and process one queued send job.
+
+    Returns True when a job was handled (so the caller can poll again
+    immediately) and False when the queue was empty.
+    """
     job = claim_next(db)
     if job is None:
         return False
@@ -56,6 +62,7 @@ def process_one(db:Session) -> bool:
         return True
 
 def run_forever(poll_interval: float = 1.0) -> None:
+    """Poll the DB queue and process jobs until interrupted."""
     settings = get_settings()
     logging.basicConfig(
         level=getattr(logging, settings.log_level.upper(), logging.INFO),

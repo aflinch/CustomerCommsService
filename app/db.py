@@ -1,3 +1,5 @@
+"""Database engine, session factory, and FastAPI session dependency."""
+
 from collections.abc import Generator
 from typing import Annotated
 

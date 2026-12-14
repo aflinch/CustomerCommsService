@@ -1,3 +1,5 @@
+"""Provider delivery-receipt webhook endpoint."""
+
 from fastapi import APIRouter, status
 from sqlalchemy import select
 

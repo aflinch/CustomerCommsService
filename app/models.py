@@ -1,3 +1,5 @@
+"""SQLAlchemy ORM models: templates, notifications, and the delivery audit log."""
+
 from __future__ import annotations
 
 import enum
@@ -105,12 +107,20 @@ class DeliveryLog(Base):
     notification: Mapped[Notification | None] = relationship(back_populates="delivery_logs")
 
 class JobStatus(enum.StrEnum):
+    """Lifecycle of a queued send job (separate from the notification's delivery status)."""
+
     queued = "queued"
     in_progress = "in_progress"
     done = "done"
     dead = "dead"
 
 class SendJob(Base):
+    """Durable unit of work claimed by the send worker.
+
+    One job per notification reinforces idempotent sends (enforced by the
+    enqueue path; a unique constraint can be added via a follow-up migration).
+    """
+
     __tablename__ = "send_jobs"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

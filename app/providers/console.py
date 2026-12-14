@@ -29,4 +29,5 @@ class ConsoleProvider:
 
 
 def build_console_provider(channel: str) -> ConsoleProvider:
+    """Construct a mock provider bound to a specific channel."""
     return ConsoleProvider(channel)

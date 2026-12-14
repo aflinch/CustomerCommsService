@@ -48,6 +48,7 @@ def run_daily_report() -> dict:
 
 
 def build_scheduler() -> BackgroundScheduler:
+    """Create (but do not start) a scheduler with the daily-report cron job."""
     settings = get_settings()
     scheduler = BackgroundScheduler()
     scheduler.add_job(

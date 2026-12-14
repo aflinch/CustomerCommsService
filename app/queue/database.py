@@ -1,3 +1,5 @@
+"""DB-backed send-job queue: enqueue, claim, and finish operations."""
+
 from __future__ import annotations
 
 from sqlalchemy import select

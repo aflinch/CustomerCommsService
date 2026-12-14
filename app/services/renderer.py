@@ -1,3 +1,5 @@
+"""Minimal ``{{ var }}`` template rendering."""
+
 from __future__ import annotations
 
 import re

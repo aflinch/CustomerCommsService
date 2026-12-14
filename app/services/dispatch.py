@@ -1,3 +1,5 @@
+"""Provider dispatch with retry/backoff and append-only audit logging."""
+
 from __future__ import annotations
 
 import logging
@@ -24,6 +26,7 @@ def _record(
     payload: dict,
     provider_message_id: str | None = None,
 ) -> None:
+    """Append one delivery-audit row (never updated later)."""
     db.add(
         DeliveryLog(
             notification_id=notification.id,
