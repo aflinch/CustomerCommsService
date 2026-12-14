@@ -50,7 +50,7 @@ def process_one(db:Session) -> bool:
         finish(db, job, succeeded=succeeded, error=notification.error)
         return True
     except Exception as exc:
-        logger.exception("Error processing send job", job.id)
+        logger.exception("Error processing send job %s", job.id)
         db.rollback()
         finish(db, job, succeeded=False, error=str(exc))
         return True

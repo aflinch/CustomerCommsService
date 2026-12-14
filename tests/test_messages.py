@@ -4,7 +4,7 @@ def _create_template(client, auth_headers, template_payload):
     return response.json()
 
 
-def test_send_message_renders_and_succeeds(client, auth_headers, template_payload):
+def test_send_message_queues(client, auth_headers, template_payload):
     _create_template(client, auth_headers, template_payload)
     response = client.post(
         "/messages",
@@ -18,7 +18,7 @@ def test_send_message_renders_and_succeeds(client, auth_headers, template_payloa
     )
     assert response.status_code == 201
     body = response.json()
-    assert body["status"] == "sent"
+    assert body["status"] == "queued"
     assert body["recipient"] == "ada@example.com"
 
 

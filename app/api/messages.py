@@ -6,8 +6,8 @@ from sqlalchemy import select
 from app.auth import require_api_key
 from app.db import DbSession
 from app.models import Notification, Template
-from app.schemas import MessageCreate, NotificationRead
 from app.queue.database import enqueue
+from app.schemas import MessageCreate, NotificationRead
 from app.services.renderer import MissingVariableError, render
 
 router = APIRouter(
@@ -67,8 +67,6 @@ def send_message(
     db.commit()
     db.refresh(notification)
     return notification
-
-    return dispatch(notification, body=body, subject=template.subject, db=db)
 
 
 @notifications_router.get("", response_model=list[NotificationRead])

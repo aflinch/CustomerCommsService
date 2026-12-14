@@ -42,5 +42,16 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  worker:
+    build: .
+    command: ["sh", "-c", "alembic upgrade head && python -m app.workers.send_worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://comms:comms@postgres:5432/comms
+      QUEUE_URL: amqp://guest:guest@rabbitmq:5672/
+      PROVIDER_MODE: console
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:
