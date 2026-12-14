@@ -7,7 +7,7 @@ from app.auth import require_api_key
 from app.db import DbSession
 from app.models import Notification, Template
 from app.schemas import MessageCreate, NotificationRead
-from app.services.dispatch import dispatch
+from app.queue.database import enqueue
 from app.services.renderer import MissingVariableError, render
 
 router = APIRouter(
@@ -47,7 +47,7 @@ def send_message(
         )
 
     try:
-        body = render(template.body, payload.vars)
+        render(template.body, payload.vars)
     except MissingVariableError as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -62,8 +62,11 @@ def send_message(
         variables=payload.vars,
     )
     db.add(notification)
+    db.flush()
+    enqueue(db, notification)
     db.commit()
     db.refresh(notification)
+    return notification
 
     return dispatch(notification, body=body, subject=template.subject, db=db)
 
